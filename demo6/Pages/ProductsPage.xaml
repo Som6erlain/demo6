@@ -1,0 +1,126 @@
+﻿<Page x:Class="demo6.Pages.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:demo6.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Каталог товаров" FontFamily="Times New Roman" FontSize="16" Background="#FFF">
+
+    <Page.Resources>
+        <Style TargetType="ListBoxItem">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsInStock, Mode=OneWay}" Value="False">
+                    <Setter Property="Background" Value="LightBlue"></Setter>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding IsHighDiscount, Mode=OneWay}" Value="True">
+                    <Setter Property="Background" Value="#2E8B57"></Setter>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PriceWithoutDiscount" TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed"></Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsDiscount, Mode=OneWay}" Value="False">
+                    <Setter Property="Visibility" Value="Visible"></Setter>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PriceWithDiscount" TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed"></Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsDiscount, Mode=OneWay}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"></Setter>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="10*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Name="FiltersBlock" Visibility="Hidden" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock>Поиск:</TextBlock>
+            <TextBox Name="SearchInput" TextChanged="OnSearch" MinWidth="140" Margin="5 0 10 0"></TextBox>
+
+            <TextBlock>Количество на складе:</TextBlock>
+            <ComboBox Name="SortBox" SelectionChanged="OnSort" SelectedIndex="0" MinWidth="120" Margin="5 0 10 0">
+                <ComboBoxItem>
+                    <TextBlock>По возрастанию</TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem>
+                    <TextBlock>По убыванию</TextBlock>
+                </ComboBoxItem>
+            </ComboBox>
+
+            <TextBlock>Поставщик:</TextBlock>
+            <ComboBox Name="SuppliersList" SelectionChanged="OnFilter" SelectedIndex="0" MinWidth="120" Margin="5 0 10 0">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}"></TextBlock>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <Button Name="AddProductButton" Click="OnAddProduct" Visibility="Collapsed" Style="{StaticResource MainButton}">Добавить товар</Button>
+            <Button Name="OrdersButton" Click="OnGoOrders" Visibility="Collapsed" Style="{StaticResource MainButton}" Margin="10 0 0 0">К заказам</Button>
+        </StackPanel>
+
+        <ListBox Grid.Row="1" Name="ProductsList" MouseDoubleClick="OnEditProduct" HorizontalContentAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Hidden" BorderThickness="0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                            <ColumnDefinition Width="3*"></ColumnDefinition>
+                            <ColumnDefinition Width="0.5*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Style="{StaticResource Border}" Grid.Column="0">
+                            <Image MaxHeight="150" MaxWidth="150" Source="{Binding ImagePath}"></Image>
+                        </Border>
+
+                        <Border Style="{StaticResource Border}" Grid.Column="1">
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold">
+                                    <Run Text="{Binding Category.Name}"></Run>
+                                    <Run> | </Run>
+                                    <Run Text="{Binding ProductNaming.Name}"></Run>
+                                </TextBlock>
+
+                                <TextBlock Text="{Binding Description, StringFormat='Описание товара: {0}'}"></TextBlock>
+                                <TextBlock Text="{Binding Manufacturer.Name, StringFormat='Производитель: {0}'}"></TextBlock>
+                                <TextBlock Text="{Binding Supplier.Name, StringFormat='Поставщик: {0}'}"></TextBlock>
+                                
+                                <TextBlock Style="{StaticResource PriceWithoutDiscount}" Text="{Binding Price, StringFormat='Цена: {0} руб.'}"></TextBlock>
+
+                                <TextBlock Style="{StaticResource PriceWithDiscount}">
+                                    <Run Text="Цена: "></Run>
+                                    <Run Text="{Binding Price, StringFormat=' {0} руб.'}" Foreground="Tomato" TextDecorations="Strikethrough"></Run>
+                                    <Run Text="{Binding PriceWithDiscount, Mode=OneWay, StringFormat=' {0} руб.'}"></Run>
+                                </TextBlock>
+                                
+                                <TextBlock Text="{Binding MeasureUnit.Name, StringFormat='Единица измерения: {0}'}"></TextBlock>
+                                <TextBlock Text="{Binding Quantity, StringFormat='Количество: {0}'}"></TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Border}" Grid.Column="2">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock TextAlignment="Center" VerticalAlignment="Center">Действующая скидка: </TextBlock>
+                                <TextBlock Text="{Binding Discount, StringFormat=' {0}%'}" TextAlignment="Center" VerticalAlignment="Center"></TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Page>

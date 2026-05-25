@@ -1,0 +1,44 @@
+﻿<Window x:Class="demo6.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:demo6"
+        mc:Ignorable="d"
+        Title="Окно авторизации" Height="450" Width="350" FontFamily="Times New Roman" FontSize="16">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="5*"></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="5*"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Image Source="/Assets/Icon.png" Margin="5"></Image>
+            <TextBlock FontSize="27" Foreground="#00FA9A" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10 0">ООО "Обувь"</TextBlock>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="1"  VerticalAlignment="Center">
+            <StackPanel Style="{StaticResource InputBlock}">
+                <TextBlock>Логин:</TextBlock>
+                <TextBox Name="LoginBox">94d5ous@gmail.com</TextBox>
+            </StackPanel>
+
+            <StackPanel Style="{StaticResource InputBlock}">
+                <TextBlock>Пароль:</TextBlock>
+                <PasswordBox Name="PasswordBox" Password="uzWC67"></PasswordBox>
+            </StackPanel>
+
+            <TextBlock Name="ErrorBlock" Margin="0 20 0 20" TextAlignment="Center" Foreground="Tomato" FontWeight="Bold" Visibility="Hidden"></TextBlock>
+
+            <Button Click="OnAuth" Style="{StaticResource MainButton}">Войти</Button>
+        </StackPanel>
+
+        <Button Grid.Column="1" Grid.Row="2" Click="OnGuest" Style="{StaticResource ButtonLink}">Войти как гость</Button>
+    </Grid>
+</Window>
